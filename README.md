@@ -1,6 +1,14 @@
-# Aerodive (Windows Desktop)
+<p align="center">
+  <img src="assets/aerodive.png" alt="Aerodive Logo" width="96" />
+</p>
 
-A real-time voice & screen computer-use assistant for Windows powered by the **Gemini 4 Live API** (`gemini-4-live`, `v1beta`).
+<h1 align="center">Aerodive</h1>
+
+<p align="center">
+  Real-time voice &amp; screen computer-use assistant for Windows powered by the <strong>Gemini 4 Live API</strong> (<code>gemini-4-live</code>, <code>v1beta</code>).
+</p>
+
+---
 
 ## Features
 - **Floating Glassmorphic Toolbar** (`Ctrl+Space` to summon/focus, draggable orb handle, hide to system tray)
