@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aerodive Overlay</title>
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div id="edge-glow" class="edge-glow"></div>
+
+  <svg id="trail-layer" class="trail-layer" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="annotations" class="annotations"></div>
+
+  <div id="ai-cursor" class="ai-cursor hidden">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="cshadow" x="-40%" y="-40%" width="180%" height="180%">
+          <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0ea5e9" flood-opacity="0.7" />
+        </filter>
+      </defs>
+      <path
+        d="M4 3L21 11.2L13.1 13.5L10.3 21.5L4 3Z"
+        fill="#ffffff"
+        stroke="#0284c7"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        filter="url(#cshadow)"
+      />
+    </svg>
+    <div id="cursor-badge" class="cursor-badge">Aerodive</div>
+  </div>
+
+  <script src="overlay.js"></script>
+</body>
+</html>

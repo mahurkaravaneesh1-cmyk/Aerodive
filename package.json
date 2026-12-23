@@ -1,0 +1,19 @@
+{
+  "name": "aerodive",
+  "productName": "Aerodive",
+  "version": "1.0.0",
+  "description": "Aerodive — Real-time voice & screen computer-use assistant for Windows powered by Gemini 4 Live API",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@google/genai": "^3.2.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

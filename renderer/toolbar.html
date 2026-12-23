@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aerodive</title>
+  <link rel="stylesheet" href="toolbar.css" />
+</head>
+<body>
+  <div id="shell" class="shell">
+    <!-- Main Floating Aerodive Pill -->
+    <div class="pill">
+      <div class="drag-handle" title="Drag to move Aerodive">
+        <div id="orb" class="orb idle">
+          <div class="orb-core"></div>
+        </div>
+        <span class="brand-name">Aerodive</span>
+      </div>
+
+      <div class="waveform" id="waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="input-wrap">
+        <input
+          id="prompt-input"
+          type="text"
+          placeholder="Ask Aerodive or speak… (Ctrl+Space)"
+          autocomplete="off"
+        />
+        <div id="status-chip" class="status-chip">Ready</div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-mic" class="icon-btn" title="Start / Stop live voice & screen session">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </button>
+
+        <button id="btn-screen" class="icon-btn active" title="Toggle live screen vision">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" x2="16" y1="21" y2="21"/>
+            <line x1="12" x2="12" y1="17" y2="21"/>
+          </svg>
+        </button>
+
+        <button id="btn-pause" class="icon-btn hidden" title="Pause / Resume AI control">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+        </button>
+
+        <button id="btn-demo" class="pill-btn" title="Run interactive Skydive visual demo">
+          Demo
+        </button>
+
+        <button id="btn-log" class="icon-btn" title="Transcript & actions">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </button>
+
+        <button id="btn-settings" class="icon-btn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+
+        <button id="btn-close" class="icon-btn danger" title="Hide to tray">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Human-in-the-loop Safety Confirmation Card -->
+    <div id="confirm-card" class="drawer confirm-card hidden">
+      <div class="confirm-header">
+        <span class="confirm-dot"></span>
+        <strong id="confirm-title">Confirm Action</strong>
+      </div>
+      <p id="confirm-detail" class="confirm-detail"></p>
+      <div class="confirm-actions">
+        <button id="confirm-deny" class="btn-secondary">Deny</button>
+        <button id="confirm-allow" class="btn-primary">Approve &amp; Run</button>
+      </div>
+    </div>
+
+    <!-- Live Transcript & Action Drawer -->
+    <div id="log-drawer" class="drawer hidden">
+      <div class="drawer-header">
+        <span>Live Transcript &amp; Actions</span>
+        <button id="btn-clear-log" class="link-btn">Clear</button>
+      </div>
+      <div id="log-list" class="log-list">
+        <div class="log-empty">Start a voice session or press <b>Demo</b> to see Aerodive in action.</div>
+      </div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <div id="settings-drawer" class="drawer hidden">
+      <div class="drawer-header">
+        <span>Aerodive Settings</span>
+        <button id="btn-quit" class="link-btn danger-text">Quit App</button>
+      </div>
+      <div class="form-grid">
+        <!-- Multi-Key Pool Section -->
+        <div class="keys-section">
+          <div class="keys-header">
+            <div class="keys-title-wrap">
+              <span class="keys-title">Google AI Studio Keys</span>
+              <span id="keys-summary-badge" class="keys-badge">0 / 8+ slots</span>
+            </div>
+            <div class="keys-actions">
+              <button id="btn-test-all-keys" type="button" class="mini-btn" title="Test all enabled keys">Test All</button>
+              <button id="btn-add-key" type="button" class="mini-btn primary">+ Add Key</button>
+            </div>
+          </div>
+
+          <div id="key-editor" class="key-editor hidden">
+            <div class="key-editor-row">
+              <input id="key-edit-label" type="text" placeholder="Label (e.g. Key 1, Personal)" maxlength="32" />
+              <input id="key-edit-secret" type="password" placeholder="AIza... API Key" autocomplete="off" />
+            </div>
+            <div class="key-editor-footer">
+              <span id="key-editor-error" class="key-editor-error"></span>
+              <div class="key-editor-btns">
+                <button id="btn-key-cancel" type="button" class="mini-btn">Cancel</button>
+                <button id="btn-key-save" type="button" class="mini-btn primary">Save Key</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="keys-list" class="keys-list">
+            <div class="keys-empty">No API keys saved. Add up to 16 keys (8+ slots) for automatic round-robin rotation.</div>
+          </div>
+          <div id="keys-global-status" class="keys-global-status hidden"></div>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Model</span>
+            <input id="cfg-model" type="text" value="gemini-4-live" />
+          </label>
+          <label>
+            <span>Thinking Mode</span>
+            <select id="cfg-thinking">
+              <option value="minimal">Fastest (Minimal)</option>
+              <option value="low">Balanced (Low)</option>
+              <option value="medium">Deep (Medium)</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Voice</span>
+            <select id="cfg-voice">
+              <option value="Zephyr">Zephyr</option>
+              <option value="Kore">Kore</option>
+              <option value="Puck">Puck</option>
+              <option value="Charon">Charon</option>
+              <option value="Fenrir">Fenrir</option>
+              <option value="Aoede">Aoede</option>
+            </select>
+          </label>
+          <label>
+            <span>Screen FPS</span>
+            <select id="cfg-fps">
+              <option value="0.5">0.5 fps (light)</option>
+              <option value="1">1 fps (default)</option>
+              <option value="2">2 fps (fast)</option>
+            </select>
+          </label>
+        </div>
+        <label class="toggle-row">
+          <input id="cfg-control" type="checkbox" checked />
+          <span>Allow real mouse &amp; keyboard control</span>
+        </label>
+        <label class="toggle-row">
+          <input id="cfg-safety" type="checkbox" checked />
+          <span>Pause for confirmation on sensitive actions</span>
+        </label>
+        <div class="settings-footer">
+          <span id="save-status" class="save-status"></span>
+          <button id="btn-save-cfg" class="btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo-mode.js"></script>
+  <script src="toolbar.js"></script>
+</body>
+</html>
